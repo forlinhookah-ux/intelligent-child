@@ -26,9 +26,17 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:749px){.pw{padding:0 16px}.hnav{display:none !important}.wm{font-size:20px}.hbar{grid-template-columns:88px 1fr 88px !important;padding-top:6px !important;padding-bottom:6px !important}.hlink{grid-column:2}}
 </style>
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1778380739913527');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel Code -->
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1778380739913527&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <div style="width: 100%">
 
@@ -418,6 +426,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <script>
+document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){a.addEventListener('click',function(){var v=a.href.indexOf('0ui9Gj6pxv')>-1?37.90:27.90;try{fbq('track','InitiateCheckout',{value:v,currency:'BRL',content_name:v>30?'Kit Professora':'Kit Casa'})}catch(e){}})});
 function gal(k){document.querySelectorAll('.gimg').forEach(function(e,i){e.style.display=i===k?'block':'none'});document.querySelectorAll('.gbtn').forEach(function(e,i){e.style.border=i===k?'2px solid #4F8DCC':'1px solid #D8DFE7'})}
 function faqT(b){var a=b.parentNode.querySelector('.faqA'),open=a.style.display!=='none';document.querySelectorAll('.faqA').forEach(function(x){x.style.display='none';var bb=x.parentNode.querySelector('button');bb.setAttribute('aria-expanded','false');bb.querySelector('svg').style.transform='none'});if(!open){a.style.display='block';b.setAttribute('aria-expanded','true');b.querySelector('svg').style.transform='rotate(180deg)'}}
 </script>
