@@ -255,7 +255,7 @@ h2{font-size:24px;margin-bottom:14px}
 
 <script>
 document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){a.addEventListener('click',function(){var v=a.href.indexOf('0ui9Gj6pxv')>-1?37.90:27.90;try{fbq('track','InitiateCheckout',{value:v,currency:'BRL',content_name:v>30?'Kit Professora':'Kit Casa'})}catch(e){}})});
-(function(){var v=document.getElementById('vsl'),b=document.getElementById('som');function on(){v.muted=false;v.currentTime=0;v.play();b.classList.add('off')}b.addEventListener('click',on);v.addEventListener('click',function(){if(v.muted){on()}else{v.muted=true;b.classList.remove('off')}});var p=v.play();if(p&&p.catch)p.catch(function(){})})();
+(function(){var v=document.getElementById('vsl'),b=document.getElementById('som');function on(){v.muted=false;v.currentTime=0;v.play();b.classList.add('off')}b.addEventListener('click',on);v.addEventListener('click',function(){if(v.muted){on()}else{v.muted=true;b.classList.remove('off')}});var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||''))){v.removeAttribute('autoplay');v.preload='none';v.pause();b.textContent='▶ Toque para ver o vídeo'}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})();
 (function(){var s=document.getElementById('sticky'),top=document.getElementById('cta-top'),of=document.getElementById('oferta'),pastTop=false,inOffer=false;
 function u(){var on=pastTop&&!inOffer;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true');s.querySelector('a').tabIndex=on?0:-1}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){pastTop=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;u()}).observe(top);new IntersectionObserver(function(e){inOffer=e[0].isIntersecting;u()}).observe(of)}})();
