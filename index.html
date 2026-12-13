@@ -38,7 +38,11 @@ h2{font-size:24px;margin-bottom:14px}
 .bar{background:#4F8DCC;color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;text-align:center;padding:8px 12px}
 .logo{display:block;text-align:center;font-size:20px;font-weight:900;color:#3F7FBF;text-decoration:none;padding:10px 0;border-bottom:1px solid #E6E9EE}
 .badge{display:inline-block;padding:4px 10px;border-radius:6px;background:#FFF4D1;color:#7A5300;font-size:12.5px;font-weight:700}
-.hero{padding:18px 18px 24px;display:flex;flex-direction:column;gap:12px}
+.vsl{position:relative;margin:0 auto 4px;height:52vh;height:52svh;max-height:calc((100vw - 36px)*16/9);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.3);border:0;border-radius:999px;background:rgba(18,18,18,.78);color:#fff;font:700 14px Poppins,Arial,sans-serif;padding:10px 16px;white-space:nowrap;cursor:pointer}
+.som.off{display:none}
+.hero{padding:14px 18px 24px;display:flex;flex-direction:column;gap:12px}
 .hero h1{font-size:27px}
 .hero .t{font-size:16px}
 .trust{font-size:12.5px;font-weight:600;color:#5B6673;text-align:center}
@@ -93,12 +97,11 @@ h2{font-size:24px;margin-bottom:14px}
 
 <main>
 <section class="w hero">
-<span class="badge" style="align-self:flex-start">4 a 10 anos · sem tela</span>
+<div class="vsl"><video id="vsl" src="img/vsl.mp4" poster="img/vsl-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Vídeo: como funciona o Raciocínio Rápido"></video><button id="som" class="som" type="button">🔊 Toque para ouvir</button></div>
 <h1>Férias com menos tela e mais “Consegui!”</h1>
-<p class="t">São 10 minutos por dia de desafios pra imprimir, com estrelas e certificado no final.</p>
+<p class="t">Desafios pra imprimir, de 4 a 10 anos. São 10 minutos por dia, com estrelas e certificado no final.</p>
 <a id="cta-top" class="btn" href="#oferta">Ver os kits · a partir de R$ 27,90</a>
 <p class="trust">Acesso imediato · PDF em A4 · Garantia de 7 dias</p>
-<img src="img/kit-casa.jpg" alt="Os três livros do Raciocínio Rápido e algumas páginas impressas" width="1200" height="1200" style="border-radius:12px;background:#F4F8FC;margin-top:4px">
 </section>
 
 <section class="sec alt">
@@ -252,6 +255,7 @@ h2{font-size:24px;margin-bottom:14px}
 
 <script>
 document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){a.addEventListener('click',function(){var v=a.href.indexOf('0ui9Gj6pxv')>-1?37.90:27.90;try{fbq('track','InitiateCheckout',{value:v,currency:'BRL',content_name:v>30?'Kit Professora':'Kit Casa'})}catch(e){}})});
+(function(){var v=document.getElementById('vsl'),b=document.getElementById('som');function on(){v.muted=false;v.currentTime=0;v.play();b.classList.add('off')}b.addEventListener('click',on);v.addEventListener('click',function(){if(v.muted){on()}else{v.muted=true;b.classList.remove('off')}});var p=v.play();if(p&&p.catch)p.catch(function(){})})();
 (function(){var s=document.getElementById('sticky'),top=document.getElementById('cta-top'),of=document.getElementById('oferta'),pastTop=false,inOffer=false;
 function u(){var on=pastTop&&!inOffer;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true');s.querySelector('a').tabIndex=on?0:-1}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){pastTop=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;u()}).observe(top);new IntersectionObserver(function(e){inOffer=e[0].isIntersecting;u()}).observe(of)}})();
